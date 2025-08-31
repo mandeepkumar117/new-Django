@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+    {% block title %}<title>Update Data</title>{% endblock title %}
+    {% block css %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">    
+    {% endblock %}
+
+    {% block content %}
+    {% if data1 %}
+  <div id="myform">
+    <center><h3>Updated Data</h3></center>
+    <form action="{% url 'updatedata' pk=data1.id %}" method="post">
+       {% csrf_token %}
+       <div>
+          <label for="exampleInputName" class="form-label">Name:</label>
+          <input type="text" name="name" value="{{ data1.name }}" class="form-control" id="exampleInputName" aria-describedby="namelHelp" required><br>
+        </div>
+        <div>
+          <label for="exampleInputCity" class="form-label">Movie:</label>
+          <input type="text" name="movie" value="{{ data1.movie_name }}" class="form-control" id="exampleInputCity" aria-describedby="citylHelp" required><br>
+        </div>
+        <div>
+          <label for="exampleInputCollege" class="form-label">price:</label>
+          <input type="text" name="price" value="{{ data1.movie_price }}" class="form-control" id="exampleInputCollege" aria-describedby="collegeHelp" required><br>
+        </div>
+        <div>
+          <label for="exampleInputDepartment" class="form-label">Time:</label>
+          <input type="text" name="time" value="{{ data1.movie_time }}" class="form-control" id="exampleInputDepartment" aria-describedby="collegeHelp" required><br>
+        </div>        
+       <input type="submit" value="Update">
+    </form>
+ </div>
+    
+    {% endif %}
+    {% endblock %}

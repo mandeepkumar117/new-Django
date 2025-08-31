@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+<title> ticket registration</title>
+{% endblock %}
+{% block content %}
+
+<div>
+<form action="{% url 'movieticket' %}" method="post" enctype="multipart/form-data" id="registrationform">
+                {% csrf_token %}
+                        
+                <div class="mb-3">
+                    <label for="exampleInputName" class="form-label">Enter Name:</label>
+                    <input type="text" name="name" class="form-control" id="exampleInputName" aria-describedby="namelHelp">            
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputCity" class="form-label">Enter Movie Name:</label>
+                    <input type="text" name="movie" class="form-control" id="exampleInputCity" aria-describedby="citylHelp">            
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputCollege" class="form-label">Enter Movie Price:</label>
+                    <input type="text" name="price" class="form-control" id="exampleInputCollege" aria-describedby="collegelHelp">            
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputDepartment" class="form-label">Enter Movie Time:</label>
+                    <input type="text" name="time" class="form-control" id="exampleInputDepartment" aria-describedby="DepartmentHelp">            
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Confirm Movie Time:</label>
+                    <input type="password" name="ctime" placeholder="Enter Confirm Password" class="form-control" id="exampleInputPassword1">
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                </div>
+                <center><button type="submit" value="Submit" id="mybutton" class="btn btn-primary">Submit</button></center>
+            </form>
+</div>
+{% endblock %}
